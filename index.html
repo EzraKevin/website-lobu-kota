@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil Desa — Desa Lobu Kota</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Website Profil Desa — informatif, responsif, dan modern." />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<script src="script.js" defer></script>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DS</div>
+        <div>
+          <div style="font-weight:700">Desa Lobu Kota</div>
+          <div style="font: size 15px;color:var(--muted)">Kecamatan Touluaan • Kabupaten Mitra • Sulawesi Utara </div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Beranda</a>
+        <a href="#profil">Profil</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#galeri">Galeri</a>
+        <a class="cta" href="#kontak">Kontak</a>
+      </nav>
+
+      <button class="hamburger" aria-label="menu" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <!-- HERO -->
+    <main id="home" class="hero">
+      <div class="hero-left card fade-up">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <span style="background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white;padding:6px 10px;border-radius:8px;font-weight:700">Selamat Datang</span>
+          <small style="color:var(--muted)">Website resmi Desa</small>
+        </div>
+        <h1>Desa Lobu Kota — Identitas & Layanan</h1>
+        <p>Informasi profil desa, layanan publik, agenda kegiatan, dan galeri foto. Dibuat untuk meningkatkan transparansi dan memudahkan warga.</p>
+
+        <div class="stats">
+          <div class="stat"><small>Jumlah KK</small><strong>1.256</strong></div>
+          <div class="stat"><small>Jumlah Penduduk</small><strong>4.890</strong></div>
+          <div class="stat"><small>Luas (ha)</small><strong>612</strong></div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <a class="cta" href="#profil">Lihat Profil Desa</a>
+          <a href="#kegiatan" style="padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #e6eef9;text-decoration:none;color:var(--muted);font-weight:600">Agenda Terbaru</a>
+        </div>
+      </div>
+
+      <aside class="card village-card fade-up">
+        <div class="overlay">
+          <div style="font-weight:700;font-size:18px">Desa Lobu Kota</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);margin-top:6px">Desa yang ramah, inovatif, dan berbudaya — fokus pada pertanian, UMKM, dan pendidikan.</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- PROFIL -->
+    <section id="profil" class="card about fade-up" style="margin-top:24px">
+      <h2>Profil Desa</h2>
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <p><strong>Visi:</strong> Menjadi desa mandiri yang sejahtera, berdaya saing, dan berwawasan lingkungan.</p>
+          <p><strong>Misi:</strong></p>
+          <ul style="color:var(--muted);margin-top:8px">
+            <li>Meningkatkan kesejahteraan petani melalui program modernisasi pertanian.</li>
+            <li>Mengembangkan UMKM lokal dan pariwisata desa.</li>
+            <li>Meningkatkan kualitas pendidikan dan layanan publik.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="profile-list">
+            <div class="profile-item"><div class="icon">1</div><div><strong>Kepala Desa</strong><div style="color:var(--muted);font-size:13px">Bpk. Donny Yakub Tampongangoy</div></div></div>
+            <div class="profile-item"><div class="icon">2</div><div><strong>Sekretaris Desa</strong><div style="color:var(--muted);font-size:13px">Ibu Siti Rahma</div></div></div>
+            <div class="profile-item"><div class="icon">3</div><div><strong>Jumlah Jaga</strong><div style="color:var(--muted);font-size:13px">4 </div></div></div>
+            <div class="profile-item"><div class="icon">4</div><div><strong>Komoditas Unggulan</strong><div style="color:var(--muted);font-size:13px">Kelapa, Captikus, Sayur Organik</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN -->
+    <section id="layanan" class="grid-3" style="margin-top:18px">
+      <div class="card fade-up">
+        <h3>Layanan Publik</h3>
+        <small>Pelayanan administrasi, perizinan, dan pendukung warga.</small>
+        <ul style="color:var(--muted);margin-top:10px">
+          <li>Surat Keterangan Domisili</li>
+          <li>Surat Keterangan Tidak Mampu</li>
+          <li>Permohonan Izin Usaha Mikro</li>
+        </ul>
+      </div>
+
+      <div class="card fade-up">
+        <h3>Pengembangan UMKM</h3>
+        <small>Program pelatihan, akses modal, dan promosi.</small>
+        <p style="color:var(--muted);margin-top:8px">Bimbingan teknis pemasaran digital untuk produk lokal dan kolaborasi dengan koperasi.</p>
+      </div>
+
+      <div class="card fade-up">
+        <h3>Pendidikan & Kesehatan</h3>
+        <small>Fasilitas dasar untuk tumbuh kembang generasi muda.</small>
+        <p style="color:var(--muted);margin-top:8px">Posyandu aktif, sekolah dasar, dan program beasiswa berbasis prestasi.</p>
+      </div>
+    </section>
+
+    <!-- KEGIATAN -->
+    <section id="kegiatan" class="card fade-up" style="margin-top:18px">
+      <h2>Agenda & Kegiatan</h2>
+      <div class="events" style="margin-top:12px">
+        <div class="event"><div style="font-weight:700">12 Des 2025</div><div><strong>Musyawarah Desa</strong><div style="color:var(--muted)">Pembahasan anggaran desa & rencana kerja</div></div></div>
+        <div class="event"><div style="font-weight:700">25 Nov 2025</div><div><strong>Pelatihan UMKM</strong><div style="color:var(--muted)">Strategi pemasaran online untuk pelaku UMKM</div></div></div>
+        <div class="event"><div style="font-weight:700">05 Okt 2025</div><div><strong>Posyandu</strong><div style="color:var(--muted)">Layanan kesehatan</div></div></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="galeri" style="margin-top:18px">
+      <div class="card fade-up">
+        <h2>Galeri Foto</h2>
+        <div class="gallery" style="margin-top:12px">
+          <img src="https://images.unsplash.com/photo-1526676035116-3a7a5a9b7692?auto=format&fit=crop&w=800&q=60" alt="lahan">
+          <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=60" alt="pasar">
+          <img src="https://images.unsplash.com/photo-1542219550-8f9c7f1b6b2a?auto=format&fit=crop&w=800&q=60" alt="sekolah">
+          <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=60" alt="kegiatan">
+        </div>
+        <small style="color:var(--muted);display:block;margin-top:10px">Klik gambar untuk melihat lebih besar.</small>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="card fade-up" style="margin-top:18px">
+      <h2>Kontak & Lokasi</h2>
+      <div class="grid-2" style="margin-top:12px;align-items:start">
+        <div>
+          <p style="color:var(--muted)"><strong>Alamat:</strong> Desa Lobu Kota Kec. Touluaan Kab. Minahasa Tenggara Sulawesi Utara</p>
+          <p style="color:var(--muted)"><strong>Telepon:</strong> (021) 555-0123 • <strong>Email:</strong> desa@maju.id</p>
+
+          <div style="margin-top:12px">
+            <p style="color:var(--muted); margin-top:12px;">
+  Untuk informasi lebih lanjut, silakan hubungi kantor desa melalui telepon atau email yang tersedia.
+</p>
+
+          </div>
+        </div>
+
+        <div>
+          <div style="height:220px;border-radius:12px;overflow:hidden;border:1px solid #e6eef9">
+            <!-- Ganti src iframe dengan peta nyata bila perlu -->
+            <iframe 
+  title="peta desa"
+  width="100%" 
+  height="100%"
+  style="border:0"
+  loading="lazy"
+  allowfullscreen
+  src="https://maps.google.com/maps?q=1.056378, 124.650280&z=15&output=embed">
+</iframe>
+
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div style="text-align:left"><strong>Desa Lobu Kota</strong><div style="color:var(--muted);font-size:13px">© 2025 Pemerintah Desa</div></div>
+        <div style="color:var(--muted);font-size:13px">KKT Unsrat 145</div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
