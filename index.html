@@ -7,10 +7,101 @@
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <meta name="description" content="Website Profil Desa — informatif, responsif, dan modern." />
-  <link rel="stylesheet" href="style.css">
+  <style>
+/* ---------- Root & Reset ---------- */
+:root{
+  --bg:#f6fbff;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent1:#0ea5a4; /* teal */
+  --accent2:#2563eb; /* blue */
+  --glass: rgba(255,255,255,0.6);
+  --radius:16px;
+  --maxw:1200px;
+  --shadow: 0 6px 20px rgba(16,24,40,0.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg),#eef6ff 60%);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  padding:24px 18px;
+  display:flex;justify-content:center;
+}
+.container{width:100%;max-width:var(--maxw)}
+/* ---------- Header / Nav ---------- */
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:var(--shadow);
+}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+nav a:hover{color:var(--accent2);background:rgba(37,99,235,0.06)}
+.cta{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(37,99,235,0.12)}
+.hamburger{display:none;background:none;border:0}
+@media (max-width:880px){nav{display:none}.hamburger{display:block}}
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.hero-left h1{font-size:34px;margin:0 0 8px}
+.hero-left p{margin:0 0 18px;color:var(--muted)}
+.stats{display:flex;gap:12px;margin-top:12px}
+.stat{background:linear-gradient(180deg,rgba(37,99,235,0.06),transparent);padding:12px;border-radius:12px;min-width:110px;text-align:center}
+.stat strong{display:block;font-size:20px}
+.village-card .overlay * {text-shadow: 0px 1px 2px rgba(0,0,0,0.25);} /* reduced white glow */
+.village-card{height:340px;background-image:linear-gradient(180deg,rgba(2,6,23,0.02),rgba(2,6,23,0.03)), url('gambar/pov-desa.png');background-size:cover;background-position:center;border-radius:12px;position:relative;overflow:hidden}
+.village-card .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,18,0.15),rgba(3,7,18,0.35));display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:white}
+/* ---------- Sections ---------- */
+section{margin-top:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.about p{color:var(--muted)}
+/* Profile list */
+.profile-list{display:flex;flex-direction:column;gap:8px}
+.profile-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(14,165,164,0.03),transparent)}
+.profile-item .icon{width:44px;height:44px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700}
+.card h3{margin:0 0 8px}.card small{color:var(--muted)}
+.events{display:flex;flex-direction:column;gap:10px}
+.event{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;border-left:4px solid rgba(37,99,235,0.08)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer}
+footer{margin-top:28px;padding:18px 0;text-align:center;color:var(--muted)}
+/* Responsive adjustments */
+@media (max-width:1100px){.hero{grid-template-columns:1fr 360px}}
+@media (max-width:880px){body{padding:12px}.hero{grid-template-columns:1fr;}.village-card{height:220px}.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+/* Small animations */
+.fade-up{transform:translateY(8px);opacity:0;transition:all .6s cubic-bezier(.2,.9,.3,1)}
+.fade-up.visible{transform:none;opacity:1}
+/* Form */
+.form-row{display:flex;gap:10px}.form-row .field{flex:1}
+input[type=text],input[type=email],textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #e6eef9;background:#fbfdff}
+button[type=submit]{background:linear-gradient(90deg,var(--accent2),var(--accent1));border:0;color:white;padding:10px 14px;border-radius:10px;font-weight:600}
 
+/* ====== Profil Desa: Sidebar layout (Layout A) ====== */
+.profil-section{display:grid;grid-template-columns:280px 1fr;gap:20px}
+.profil-sidebar{position:sticky;top:20px;background:linear-gradient(180deg,rgba(3,7,18,0.02),transparent);padding:18px;border-radius:12px;height:fit-content}
+.profil-sidebar h4{margin:0 0 10px}
+.profil-sidebar nav{display:flex;flex-direction:column;gap:8px}
+.profil-sidebar a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+.profil-sidebar a.active{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white}
+.profil-content{padding:18px;background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+.profil-content h3{margin-top:0}
+.profil-content .subsection{margin-bottom:18px}
+.profil-content p{color:#111827;text-align:justify}
+@media (max-width:980px){.profil-section{grid-template-columns:1fr}.profil-sidebar{position:relative;top:0;margin-bottom:12px}}
+
+/* Improve long-text readability */
+.readable{max-width:900px}
+
+  </style>
 </head>
-<script src="script.js" defer></script>
 <body>
   <div class="container">
     <header>
@@ -18,7 +109,7 @@
         <div class="logo">DS</div>
         <div>
           <div style="font-weight:700">Desa Lobu Kota</div>
-          <div style="font: size 15px;color:var(--muted)">Kecamatan Touluaan • Kabupaten Mitra • Sulawesi Utara </div>
+          <div style="font-size:13px;color:var(--muted)">Kecamatan Touluaan • Kabupaten Mitra • Sulawesi Utara </div>
         </div>
       </div>
 
@@ -45,9 +136,9 @@
         <p>Informasi profil desa, layanan publik, agenda kegiatan, dan galeri foto. Dibuat untuk meningkatkan transparansi dan memudahkan warga.</p>
 
         <div class="stats">
-          <div class="stat"><small>Jumlah KK</small><strong>1.256</strong></div>
-          <div class="stat"><small>Jumlah Penduduk</small><strong>4.890</strong></div>
-          <div class="stat"><small>Luas (ha)</small><strong>612</strong></div>
+          <div class="stat"><small>Jumlah KK</small><strong>198</strong></div>
+          <div class="stat"><small>Jumlah Penduduk</small><strong>601</strong></div>
+          <div class="stat"><small>Luas (ha)</small><strong> 362,5</strong></div>
         </div>
 
         <div style="margin-top:16px;display:flex;gap:10px">
@@ -64,27 +155,96 @@
       </aside>
     </main>
 
-    <!-- PROFIL -->
+    <!-- PROFIL (di halaman utama, Layout A dengan sidebar) -->
     <section id="profil" class="card about fade-up" style="margin-top:24px">
       <h2>Profil Desa</h2>
-      <div class="grid-2" style="margin-top:12px">
-        <div>
-          <p><strong>Visi:</strong> Menjadi desa mandiri yang sejahtera, berdaya saing, dan berwawasan lingkungan.</p>
-          <p><strong>Misi:</strong></p>
-          <ul style="color:var(--muted);margin-top:8px">
-            <li>Meningkatkan kesejahteraan petani melalui program modernisasi pertanian.</li>
-            <li>Mengembangkan UMKM lokal dan pariwisata desa.</li>
-            <li>Meningkatkan kualitas pendidikan dan layanan publik.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="profile-list">
-            <div class="profile-item"><div class="icon">1</div><div><strong>Kepala Desa</strong><div style="color:var(--muted);font-size:13px">Bpk. Donny Yakub Tampongangoy</div></div></div>
-            <div class="profile-item"><div class="icon">2</div><div><strong>Sekretaris Desa</strong><div style="color:var(--muted);font-size:13px">Ibu Siti Rahma</div></div></div>
-            <div class="profile-item"><div class="icon">3</div><div><strong>Jumlah Jaga</strong><div style="color:var(--muted);font-size:13px">4 </div></div></div>
-            <div class="profile-item"><div class="icon">4</div><div><strong>Komoditas Unggulan</strong><div style="color:var(--muted);font-size:13px">Kelapa, Captikus, Sayur Organik</div></div></div>
+
+      <div class="profil-section" style="margin-top:12px">
+        <aside class="profil-sidebar">
+          <h4>Isi Profil</h4>
+          <nav id="profilNav">
+            <a href="#sejarah">Sejarah Desa</a>
+            <a href="#batas-wilayah">Batas Wilayah</a>
+            <a href="#letak-iklim">Letak & Iklim</a>
+            <a href="#tanah-sungai">Tanah & Sungai</a>
+            <a href="#demografi">Demografi</a>
+            <a href="#sosial">Keadaan Sosial</a>
+            <a href="#ekonomi">Keadaan Ekonomi</a>
+            <a href="#pemerintahan">Pemerintahan Desa</a>
+          </nav>
+        </aside>
+
+        <article class="profil-content readable">
+          <!-- Sejarah -->
+          <div id="sejarah" class="subsection">
+            <h3>Sejarah Desa</h3>
+            <p>Desa Lobu yang dulunya bernama Totona sampai di Bale Inihan terus di Aolas. Kemudian pada tahun 1888 oleh suatu kesepakatan bersama penduduk Lobu membangun satu perkampungan di sekitar Danohatang tepatnya di pinggiran jalan ke Amurang. Perkampungan tersebut kemudian diberi nama Desa Danohatang.</p>
+            <p>Pada suatu hari Desa Danohatang ditimpa wabah penyakit yang mengakibatkan banyak penduduk meninggal. Karena dahsyatnya wabah tersebut, banyak penduduk mengungsi kembali ke Desa Lobu termasuk Hukum Tua Danohatang dan bermukim di tempat pengungsian bernama Kombiley.</p>
+            <p>Setelah musibah, penduduk bertambah pesat sehingga Hukum Tua Lobu dan Hukum Tua Danohatang mengadakan musyawarah dan bersepakat untuk tetap menetap di kedua desa tersebut. Penduduk Desa Danohatang kembali ke desanya tetapi sebagian menetap di Desa Lobu. Nama desa tetap Desa Danohatang dan Desa Lobu tetap Desa Lobu.</p>
+            <p>Nama Lobu artinya “disendirikan” (tersendiri, menyendiri) yang alamnya sangat indah. Riwayat Lobu berkaitan dengan sejarah asal-usul Toundanow—perkampungan di sepanjang Abur, Bitangal, Dungus Batu, Baletuang, Powod Loloan, dan Pakey. Daerah pegunungan di sebelah Bitangal dan Pakey digali dan dijadikan benteng pertahanan sehingga perkampungan aman. Dari situ muncul bahasa Be-Lobug yang artinya tersendiri atau menyendiri.</p>
+            <p>Lebu juga dikisahkan sebagai daratan bekas danau—kata "Lobu" kadang diartikan sebagai "danau". Dahulu daerah pemukiman adalah danau besar yang kemudian mengering dan menjadi daratan untuk pemukiman. Para leluhur mengikuti tanda alam (burung yang membawa daun katu) saat memilih lokasi tinggal. Sejak itu Desa Lobu berkembang.</p>
+            <p>Pada tahun 1999 desa Lobu dimekarkan menjadi Desa Lobu Satu dan Desa Lobu Dua. Sejumlah pergantian dan pemekaran pemerintahan terjadi sampai akhirnya pada April 2010 Desa Lobu Satu menjadi Desa Lobu Kota dengan pejabat Hukum Tua sementara, kemudian melalui pemilihan Hukum Tua definitif hingga pelantikan Yakub Herman Tampongangoy pada 14 Oktober 2019 yang menjabat sampai sekarang.</p>
           </div>
-        </div>
+
+          <!-- Batas Wilayah -->
+          <div id="batas-wilayah" class="subsection">
+            <h3>Batas & Luas Wilayah</h3>
+            <p>Desa Lobu Kota adalah salah satu desa di Kecamatan Touluaan dengan luas wilayah 362,5 Ha yang terdiri dari 4 (empat) Jaga.</p>
+            <p>Adapun batas wilayah desa sebagai berikut:</p>
+            <ul style="color:var(--muted)">
+              <li>Sebelah Utara: berbatasan dengan wilayah Desa Lobu</li>
+              <li>Sebelah Selatan: berbatasan dengan Desa Lobu Satu</li>
+              <li>Sebelah Barat: berbatasan dengan Toundanouw Satu</li>
+              <li>Sebelah Timur: berbatasan dengan wilayah Desa Lobu Atas</li>
+            </ul>
+          </div>
+
+          <!-- Letak & Iklim -->
+          <div id="letak-iklim" class="subsection">
+            <h3>Letak Geografis & Iklim</h3>
+            <p>Secara geografis, Desa Lobu Kota terletak di daerah pegunungan Minahasa Tenggara, antara 1,15° LU dan 125,45° BT dengan ketinggian sekitar ±600 m di atas permukaan laut, sehingga beriklim sejuk.</p>
+            <p>Iklim desa dipengaruhi oleh angin muson: November–April (angin barat laut) membawa hujan; Mei–Oktober (angin tenggara) relatif kering. Suhu rata-rata bulanan minimum 17–23°C dan maksimum 25–31°C. Curah hujan rata-rata tahunan sekitar 2.279 mm (rata-rata bulanan 189,9 mm). Kecepatan angin berkisar 2–10 knot/jam. Bulan Agustus–September biasanya waktu yang baik untuk membuka kebun dan menanam.</p>
+          </div>
+
+          <!-- Tanah & Sungai -->
+          <div id="tanah-sungai" class="subsection">
+            <h3>Keadaan Tanah & Sungai</h3>
+            <p>Keadaan tanah Desa Lobu Kota subur; lahan pertanian sebagian besar ditanami padi, tanaman pangan, hortikultura, dan sayuran. Perkebunan menanam kelapa dan tanaman keras termasuk pohon aren. Desa ini merupakan pemasok kopra dan cap tikus di Sulawesi Utara.</p>
+            <p>Sungai-sungai di wilayah desa umumnya kecil dan hanya terisi air cukup banyak saat musim hujan.</p>
+          </div>
+
+          <!-- Demografi -->
+          <div id="demografi" class="subsection">
+            <h3>Demografi</h3>
+            <p>Penduduk Desa Lobu Kota menurut data tahun 2019 berjumlah 601 jiwa (laki-laki 312 jiwa dan perempuan 289 jiwa) dengan jumlah Kepala Keluarga: 198 KK.</p>
+          </div>
+
+          <!-- Keadaan Sosial -->
+          <div id="sosial" class="subsection">
+            <h3>Keadaan Sosial</h3>
+            <p>Hubungan sosial di desa bersifat dinamis dan saling ketergantungan. Tradisi saling menghargai dan hormat menghormati tampak jelas dalam acara desa seperti kegiatan keagamaan, olahraga, dan pendidikan. Sistem pengendalian sosial dilaksanakan oleh pemerintah, tokoh masyarakat, pemimpin agama, dan organisasi sosial untuk menjaga norma, adat, dan ketertiban.</p>
+          </div>
+
+          <!-- Ekonomi -->
+          <div id="ekonomi" class="subsection">
+            <h3>Keadaan Ekonomi</h3>
+            <p>Sebagian besar penduduk berprofesi sebagai petani (padi, palawija, kelapa, aren/cap tikus). Selain itu ada PNS (guru dan staf), pekerja proyek, karyawan swasta, pengusaha, pedagang, peternak, dan tukang jasa. Lahan pertanian dikelola untuk padi, tanaman pangan, hortikultura, serta lahan perkebunan kelapa dan tanaman keras.</p>
+          </div>
+
+          <!-- Pemerintahan Desa -->
+          <div id="pemerintahan" class="subsection">
+            <h3>Pemerintahan Desa</h3>
+            <p>Penyelenggaraan pemerintahan desa dipimpin oleh Hukum Tua yang dibantu perangkat desa. Susunan perangkat desa antara lain:</p>
+            <ul style="color:var(--muted)">
+              <li>Sekretaris Desa: 1 orang</li>
+              <li>Kepala Urusan: 3 orang</li>
+              <li>Kepala Seksi: 3 orang</li>
+              <li>Kepala Jaga: 4 orang</li>
+            </ul>
+            <p>Badan Permusyawaratan Desa (BPD) berjumlah 5 anggota dengan rincian: Ketua (1), Wakil Ketua (1), Sekretaris (1), dan Anggota (2).</p>
+          </div>
+
+        </article>
       </div>
     </section>
 
@@ -146,16 +306,12 @@
           <p style="color:var(--muted)"><strong>Telepon:</strong> (021) 555-0123 • <strong>Email:</strong> desa@maju.id</p>
 
           <div style="margin-top:12px">
-            <p style="color:var(--muted); margin-top:12px;">
-  Untuk informasi lebih lanjut, silakan hubungi kantor desa melalui telepon atau email yang tersedia.
-</p>
-
+            <p style="color:var(--muted); margin-top:12px;">Untuk informasi lebih lanjut, silakan hubungi kantor desa melalui telepon atau email yang tersedia.</p>
           </div>
         </div>
 
         <div>
           <div style="height:220px;border-radius:12px;overflow:hidden;border:1px solid #e6eef9">
-            <!-- Ganti src iframe dengan peta nyata bila perlu -->
             <iframe 
   title="peta desa"
   width="100%" 
@@ -165,7 +321,6 @@
   allowfullscreen
   src="https://maps.google.com/maps?q=1.056378, 124.650280&z=15&output=embed">
 </iframe>
-
 
           </div>
         </div>
@@ -180,5 +335,100 @@
     </footer>
 
   </div>
+
+  <script>
+// Small utilities: reveal on scroll
+const reveal = ()=>{
+  document.querySelectorAll('.fade-up').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 60) el.classList.add('visible')
+  })
+}
+window.addEventListener('scroll', reveal);
+window.addEventListener('load', ()=>{reveal();setupGallery();setupProfilNav();});
+
+// Mobile menu toggle (simple)
+function toggleMenu(){
+  const nav = document.querySelector('nav');
+  if(nav.style.display === 'flex') nav.style.display = '';
+  else nav.style.display = 'flex';
+}
+
+// Gallery lightbox
+function setupGallery(){
+  const imgs = document.querySelectorAll('.gallery img');
+  imgs.forEach(img=>{
+    img.addEventListener('click', ()=>{
+      const overlay = document.createElement('div');
+      overlay.style.position='fixed';
+      overlay.style.inset='0';
+      overlay.style.background='rgba(2,6,23,0.7)';
+      overlay.style.display='flex';
+      overlay.style.alignItems='center';
+      overlay.style.justifyContent='center';
+      overlay.style.zIndex='9999';
+
+      const big = document.createElement('img');
+      big.src = img.src;
+      big.style.maxWidth='90%';
+      big.style.maxHeight='90%';
+      big.style.borderRadius='12px';
+      overlay.appendChild(big);
+
+      overlay.addEventListener('click', ()=>document.body.removeChild(overlay));
+      document.body.appendChild(overlay);
+    })
+  })
+}
+
+// Guard contact form (was causing errors if element not present)
+const contactForm = document.getElementById('contactForm');
+if(contactForm){
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const status = document.getElementById('formStatus');
+    if(status) status.textContent = 'Mengirim...';
+    setTimeout(()=>{
+      if(status) status.textContent = 'Pesan berhasil dikirim. Terima kasih!';
+      this.reset();
+    },900);
+  });
+}
+
+// Smooth scroll for nav (global)
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const id = this.getAttribute('href');
+    if(id.length > 1){
+      e.preventDefault();
+      const target = document.querySelector(id);
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      const nav = document.querySelector('nav');
+      if(window.innerWidth < 880 && nav) nav.style.display = '';
+    }
+  })
+});
+
+// Profil sidebar: highlight active link on scroll
+function setupProfilNav(){
+  const links = document.querySelectorAll('.profil-sidebar nav a');
+  const sections = Array.from(links).map(l=>document.querySelector(l.getAttribute('href'))).filter(Boolean);
+
+  function onScroll(){
+    const scrollPos = window.scrollY + 120; // offset for header
+    sections.forEach((sec, i)=>{
+      const top = sec.offsetTop;
+      const bottom = top + sec.offsetHeight;
+      if(scrollPos >= top && scrollPos < bottom){
+        links.forEach(x=>x.classList.remove('active'));
+        links[i].classList.add('active');
+      }
+    })
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+}
+
+  </script>
 </body>
 </html>
